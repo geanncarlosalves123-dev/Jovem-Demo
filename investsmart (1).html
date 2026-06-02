@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InvestSmart — Educação Financeira</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#060608;
+  --black2:#0d0d12;
+  --black3:#13131a;
+  --gold:#c9a84c;
+  --gold2:#e8c96a;
+  --gold3:#f5dfa0;
+  --neon:#00ff87;
+  --neon2:#00d471;
+  --neon-dim:rgba(0,255,135,0.12);
+  --white:#f5f4ef;
+  --white2:#c8c6bc;
+  --glass:rgba(255,255,255,0.04);
+  --glass2:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.08);
+  --border2:rgba(201,168,76,0.25);
+}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:default}
+
+/* CURSOR */
+.cursor{width:8px;height:8px;background:var(--neon);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform .15s ease;mix-blend-mode:screen}
+.cursor-ring{width:36px;height:36px;border:1px solid rgba(0,255,135,0.35);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:transform .08s ease,width .2s,height .2s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:all .4s}
+nav.scrolled{background:rgba(6,6,8,0.85);backdrop-filter:blur(20px);border-bottom-color:var(--border)}
+.logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--gold)}
+.logo-dot{width:7px;height:7px;background:var(--neon);border-radius:50%;display:inline-block;box-shadow:0 0 8px var(--neon)}
+nav ul{list-style:none;display:flex;gap:36px}
+nav ul a{color:var(--white2);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.3px;transition:color .2s;position:relative}
+nav ul a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav ul a:hover{color:var(--white)}
+nav ul a:hover::after{transform:scaleX(1)}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);padding:10px 24px;border-radius:100px;font-size:14px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s;font-family:'Syne',sans-serif}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(201,168,76,.35)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 5% 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:60px 60px}
+.glow-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;animation:pulse 4s ease-in-out infinite alternate}
+.orb1{width:500px;height:500px;background:rgba(201,168,76,.15);top:-100px;right:-100px;animation-delay:0s}
+.orb2{width:400px;height:400px;background:rgba(0,255,135,.1);bottom:-80px;left:-80px;animation-delay:2s}
+.orb3{width:300px;height:300px;background:rgba(201,168,76,.1);top:30%;left:50%;transform:translateX(-50%);animation-delay:1s}
+@keyframes pulse{from{transform:scale(1) translateY(0)}to{transform:scale(1.15) translateY(-20px)}}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--border2);border-radius:100px;padding:8px 18px;font-size:12px;color:var(--gold2);letter-spacing:1px;text-transform:uppercase;margin-bottom:36px;animation:fadeUp .8s ease forwards}
+.hero-badge .dot{width:6px;height:6px;background:var(--neon);border-radius:50%;box-shadow:0 0 6px var(--neon);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+h1{font-family:'Syne',sans-serif;font-size:clamp(42px,7vw,90px);font-weight:800;line-height:1.0;letter-spacing:-2px;margin-bottom:28px;animation:fadeUp .8s .1s ease both}
+h1 .line2{display:block;background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:var(--white2);max-width:560px;line-height:1.7;margin-bottom:48px;animation:fadeUp .8s .2s ease both;font-weight:300}
+
+.hero-ctas{display:flex;gap:16px;justify-content:center;align-items:center;animation:fadeUp .8s .3s ease both;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);padding:16px 36px;border-radius:100px;font-size:16px;font-weight:700;text-decoration:none;font-family:'Syne',sans-serif;transition:all .25s;display:inline-flex;align-items:center;gap:10px;border:none;cursor:pointer}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,.45)}
+.btn-primary svg{transition:transform .2s}
+.btn-primary:hover svg{transform:translateX(4px)}
+.btn-outline{background:transparent;color:var(--white);padding:16px 36px;border-radius:100px;font-size:16px;font-weight:500;text-decoration:none;font-family:'Syne',sans-serif;transition:all .25s;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);cursor:pointer}
+.btn-outline:hover{border-color:rgba(255,255,255,.3);background:var(--glass)}
+
+/* STATS */
+.stats-bar{display:flex;justify-content:center;gap:0;margin-top:72px;animation:fadeUp .8s .5s ease both;flex-wrap:wrap}
+.stat-item{padding:28px 48px;border-left:1px solid var(--border);text-align:center}
+.stat-item:first-child{border-left:none}
+.stat-num{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:800;background:linear-gradient(135deg,var(--white),var(--white2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
+.stat-num.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-num.neon{-webkit-background-clip:unset;background-clip:unset;-webkit-text-fill-color:var(--neon)}
+.stat-label{font-size:13px;color:var(--white2);margin-top:4px;font-weight:400}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* TICKER */
+.ticker-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 0;background:var(--glass)}
+.ticker-inner{display:flex;gap:0;animation:ticker 25s linear infinite;width:max-content}
+.tick-item{display:flex;align-items:center;gap:10px;padding:0 32px;font-size:13px;white-space:nowrap}
+.tick-name{color:var(--white2);font-weight:500}
+.tick-price{color:var(--white);font-weight:600;font-family:'Syne',sans-serif}
+.tick-change{font-size:12px;padding:2px 8px;border-radius:4px;font-weight:600}
+.up{background:rgba(0,255,135,.12);color:var(--neon)}
+.down{background:rgba(255,60,60,.1);color:#ff6b6b}
+.tick-sep{color:var(--border);margin:0 8px}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION */
+.section{padding:100px 5%}
+.section-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:600}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(32px,5vw,56px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:20px}
+.section-sub{font-size:17px;color:var(--white2);max-width:560px;line-height:1.7;font-weight:300}
+
+/* INVESTMENTS GRID */
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:60px}
+.inv-card{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:28px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.inv-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(201,168,76,.04));opacity:0;transition:opacity .3s}
+.inv-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.inv-card:hover::before{opacity:1}
+.inv-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:22px}
+.inv-tag{display:inline-block;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:12px;font-weight:600}
+.inv-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:8px}
+.inv-desc{font-size:13px;color:var(--white2);line-height:1.6;font-weight:300;margin-bottom:20px}
+.inv-meta{display:flex;justify-content:space-between;align-items:center}
+.inv-risk{font-size:12px;display:flex;align-items:center;gap:6px}
+.risk-dots{display:flex;gap:3px}
+.rdot{width:6px;height:6px;border-radius:50%}
+.inv-arrow{width:32px;height:32px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .3s;color:var(--white2)}
+.inv-card:hover .inv-arrow{border-color:var(--gold);color:var(--gold);transform:rotate(45deg)}
+
+/* IA SECTION */
+.ia-wrap{background:var(--black3);border:1px solid var(--border);border-radius:28px;padding:60px;margin-top:60px;position:relative;overflow:hidden}
+.ia-wrap::after{content:'IA';position:absolute;right:-10px;top:-20px;font-family:'Syne',sans-serif;font-size:180px;font-weight:800;color:rgba(0,255,135,.03);pointer-events:none;line-height:1}
+.ia-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.ia-form{display:flex;flex-direction:column;gap:16px}
+.ia-label{font-size:13px;color:var(--white2);margin-bottom:4px}
+.ia-input{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;padding:14px 18px;color:var(--white);font-size:15px;font-family:'DM Sans',sans-serif;outline:none;transition:border .2s;width:100%}
+.ia-input:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,255,135,.08)}
+.ia-select{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;padding:14px 18px;color:var(--white);font-size:15px;font-family:'DM Sans',sans-serif;outline:none;transition:border .2s;width:100%;appearance:none;cursor:pointer}
+.ia-select:focus{border-color:var(--neon)}
+.ia-result{background:var(--glass);border:1px solid var(--border2);border-radius:20px;padding:32px;min-height:280px;display:flex;flex-direction:column;justify-content:center}
+.ia-result-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.ia-spark{width:30px;height:30px;background:linear-gradient(135deg,rgba(0,255,135,.2),rgba(0,255,135,.05));border:1px solid rgba(0,255,135,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.reco-list{display:flex;flex-direction:column;gap:10px}
+.reco-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,.03);border-radius:10px;font-size:14px}
+.reco-pct{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;min-width:48px;color:var(--neon)}
+.reco-name{font-weight:500}
+.reco-sub{font-size:12px;color:var(--white2);margin-top:2px}
+.ia-placeholder{color:var(--white2);font-size:14px;text-align:center;opacity:.6}
+
+/* CALC SECTION */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:60px}
+.calc-box{background:var(--black3);border:1px solid var(--border);border-radius:24px;padding:40px}
+.calc-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:28px;display:flex;align-items:center;gap:10px}
+.calc-row{margin-bottom:20px}
+.calc-label{font-size:13px;color:var(--white2);margin-bottom:8px;display:flex;justify-content:space-between}
+.calc-slider{width:100%;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--border);outline:none;cursor:pointer}
+.calc-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 0 8px rgba(201,168,76,.4);transition:transform .2s}
+.calc-slider::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.calc-result{background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.03));border:1px solid var(--border2);border-radius:16px;padding:24px;margin-top:24px;text-align:center}
+.calc-big{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--gold2)}
+.calc-label2{font-size:13px;color:var(--white2);margin-top:4px}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:80px;margin-top:20px}
+.bar{flex:1;border-radius:4px 4px 0 0;transition:height .5s ease;background:linear-gradient(to top,var(--gold),var(--gold2));min-height:4px}
+
+/* GAMIFICATION */
+.xp-bar-wrap{background:var(--black3);border:1px solid var(--border);border-radius:24px;padding:40px;margin-top:60px}
+.xp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.xp-level{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+.xp-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800}
+.xp-bar{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:8px}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--neon),var(--neon2));border-radius:4px;width:0%;box-shadow:0 0 12px rgba(0,255,135,.3);transition:width 1.5s ease}
+.xp-sub{font-size:12px;color:var(--white2)}
+.medals-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:28px}
+.medal{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;transition:all .3s;cursor:default}
+.medal.earned{border-color:rgba(201,168,76,.35);background:rgba(201,168,76,.05)}
+.medal.earned:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(201,168,76,.15)}
+.medal-icon{font-size:28px;margin-bottom:6px;filter:grayscale(1)}
+.medal.earned .medal-icon{filter:none}
+.medal-name{font-size:11px;color:var(--white2);font-weight:500}
+
+/* TRAIL */
+.trail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;position:relative}
+.trail-grid::before{content:'';position:absolute;top:36px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,var(--border),var(--border2),var(--border));z-index:0}
+.trail-item{text-align:center;position:relative;z-index:1;padding:0 16px}
+.trail-num{width:72px;height:72px;border-radius:50%;border:1px solid var(--border2);background:var(--black3);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gold);transition:all .4s}
+.trail-num.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);box-shadow:0 8px 24px rgba(201,168,76,.4)}
+.trail-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:6px}
+.trail-sub{font-size:13px;color:var(--white2);font-weight:300;line-height:1.5}
+
+/* APPS */
+.apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:48px}
+.app-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;transition:all .3s;cursor:pointer}
+.app-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.app-logo{width:52px;height:52px;border-radius:14px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;font-family:'Syne',sans-serif}
+.app-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px}
+.app-type{font-size:12px;color:var(--white2)}
+.app-score{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:10px;font-size:13px;color:var(--gold)}
+
+/* SCAM */
+.scam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.scam-card{border:1px solid rgba(255,80,80,.2);background:rgba(255,60,60,.04);border-radius:16px;padding:24px}
+.scam-icon{font-size:28px;margin-bottom:12px}
+.scam-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#ff6b6b;margin-bottom:8px}
+.scam-desc{font-size:13px;color:var(--white2);line-height:1.6;font-weight:300}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:60px 5%;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+.foot-brand{font-family:'Syne',sans-serif;font-size:24px;font-weight:800}
+.foot-brand span{color:var(--gold)}
+.foot-tagline{font-size:14px;color:var(--white2);margin-top:12px;line-height:1.6;font-weight:300;max-width:240px}
+.foot-col h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:20px;color:var(--white)}
+.foot-col a{display:block;font-size:14px;color:var(--white2);text-decoration:none;margin-bottom:12px;transition:color .2s;font-weight:300}
+.foot-col a:hover{color:var(--gold)}
+.foot-bottom{border-top:1px solid var(--border);padding:24px 5%;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--white2);font-weight:300}
+.neon-tag{color:var(--neon);font-weight:500}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav ul{display:none}
+  .ia-inner{grid-template-columns:1fr}
+  .calc-grid{grid-template-columns:1fr}
+  .medals-grid{grid-template-columns:repeat(3,1fr)}
+  footer{grid-template-columns:1fr 1fr}
+  .stat-item{padding:20px 24px}
+  .scam-grid{grid-template-columns:1fr}
+  .trail-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .trail-grid::before{display:none}
+}
+@media(max-width:500px){
+  footer{grid-template-columns:1fr}
+  .medals-grid{grid-template-columns:repeat(2,1fr)}
+  .trail-grid{grid-template-columns:1fr}
+}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curRing"></div>
+
+<!-- NAVIGATION -->
+<nav id="nav">
+  <div class="logo">
+    <span class="logo-dot"></span>
+    Invest<span>Smart</span>
+  </div>
+  <ul>
+    <li><a href="#investimentos">Investimentos</a></li>
+    <li><a href="#calculadoras">Calculadoras</a></li>
+    <li><a href="#trilhas">Trilhas</a></li>
+    <li><a href="#apps">Apps</a></li>
+    <li><a href="#mercado">Mercado</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Começar grátis</a>
+</nav>
+
+<!-- TICKER BAR -->
+<div class="ticker-wrap" style="position:fixed;top:65px;left:0;right:0;z-index:99">
+  <div class="ticker-inner">
+    <div class="tick-item"><span class="tick-name">IBOV</span><span class="tick-price">128.450</span><span class="tick-change up">+1.2%</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">BTC</span><span class="tick-price">R$ 318.420</span><span class="tick-change up">+3.8%</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">USD/BRL</span><span class="tick-price">5.22</span><span class="tick-change down">-0.4%</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">SELIC</span><span class="tick-price">10.50%</span><span class="tick-change up">a.a.</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">ETH</span><span class="tick-price">R$ 17.840</span><span class="tick-change up">+2.1%</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">OURO</span><span class="tick-price">R$ 512/g</span><span class="tick-change up">+0.9%</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">S&P 500</span><span class="tick-price">5.340</span><span class="tick-change down">-0.2%</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">IPCA</span><span class="tick-price">4.62%</span><span class="tick-change up">a.a.</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">NASDAQ</span><span class="tick-price">18.420</span><span class="tick-change up">+0.7%</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">XAU/USD</span><span class="tick-price">2.340</span><span class="tick-change up">+1.1%</span></div><span class="tick-sep">·</span>
+    <!-- duplicate for seamless loop -->
+    <div class="tick-item"><span class="tick-name">IBOV</span><span class="tick-price">128.450</span><span class="tick-change up">+1.2%</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">BTC</span><span class="tick-price">R$ 318.420</span><span class="tick-change up">+3.8%</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">USD/BRL</span><span class="tick-price">5.22</span><span class="tick-change down">-0.4%</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">SELIC</span><span class="tick-price">10.50%</span><span class="tick-change up">a.a.</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">ETH</span><span class="tick-price">R$ 17.840</span><span class="tick-change up">+2.1%</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">OURO</span><span class="tick-price">R$ 512/g</span><span class="tick-change up">+0.9%</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">S&P 500</span><span class="tick-price">5.340</span><span class="tick-change down">-0.2%</span></div><span class="tick-sep">·</span>
+    <div class="tick-item"><span class="tick-name">IPCA</span><span class="tick-price">4.62%</span><span class="tick-change up">a.a.</span></div><span class="tick-sep">·</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:160px">
+  <div class="hero-bg">
+    <div class="grid-lines"></div>
+    <div class="glow-orb orb1"></div>
+    <div class="glow-orb orb2"></div>
+    <div class="glow-orb orb3"></div>
+  </div>
+  <div class="hero-badge"><span class="dot"></span>Educação financeira gratuita</div>
+  <h1>Aprenda a investir<br><span class="line2">seu dinheiro certo.</span></h1>
+  <p class="hero-sub">A plataforma mais completa para jovens descobrirem o mundo dos investimentos. Do zero ao avançado, de forma prática e intuitiva.</p>
+  <div class="hero-ctas">
+    <button class="btn-primary">
+      Começar gratuitamente
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="btn-outline">▶ Como funciona</button>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item"><span class="stat-num" id="s1">0</span><span class="stat-label">Estudantes ativos</span></div>
+    <div class="stat-item"><span class="stat-num gold" id="s2">0</span><span class="stat-label">Tipos de investimento</span></div>
+    <div class="stat-item"><span class="stat-num neon" id="s3">0%</span><span class="stat-label">Conteúdo gratuito</span></div>
+    <div class="stat-item"><span class="stat-num" id="s4">0</span><span class="stat-label">Simulações feitas</span></div>
+  </div>
+</section>
+
+<!-- INVESTMENTS -->
+<section class="section reveal" id="investimentos" style="padding-top:60px">
+  <p class="section-label">Explore</p>
+  <h2 class="section-title">Todos os investimentos,<br>em um só lugar.</h2>
+  <p class="section-sub">De renda fixa a criptomoedas. Descubra qual perfil combina com você e aprenda a diversificar.</p>
+  <div class="inv-grid">
+    <div class="inv-card">
+      <div class="inv-icon" style="background:rgba(201,168,76,.12)">🏛️</div>
+      <span class="inv-tag" style="background:rgba(201,168,76,.12);color:var(--gold)">Renda Fixa</span>
+      <div class="inv-name">Tesouro Direto</div>
+      <div class="inv-desc">Títulos do governo federal. A forma mais segura de investir no Brasil com rendimentos previsíveis.</div>
+      <div class="inv-meta">
+        <div class="inv-risk">
+          <span style="font-size:12px;color:var(--white2)">Risco</span>
+          <div class="risk-dots">
+            <div class="rdot" style="background:var(--neon)"></div>
+            <div class="rdot" style="background:var(--border)"></div>
+            <div class="rdot" style="background:var(--border)"></div>
+          </div>
+        </div>
+        <div class="inv-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-icon" style="background:rgba(201,168,76,.12)">🏦</div>
+      <span class="inv-tag" style="background:rgba(201,168,76,.12);color:var(--gold)">Renda Fixa</span>
+      <div class="inv-name">CDB / LCI / LCA</div>
+      <div class="inv-desc">Certificados e letras bancárias com proteção do FGC até R$250 mil. Rentabilidade acima da poupança.</div>
+      <div class="inv-meta">
+        <div class="inv-risk">
+          <span style="font-size:12px;color:var(--white2)">Risco</span>
+          <div class="risk-dots">
+            <div class="rdot" style="background:var(--neon)"></div>
+            <div class="rdot" style="background:var(--neon)"></div>
+            <div class="rdot" style="background:var(--border)"></div>
+          </div>
+        </div>
+        <div class="inv-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-icon" style="background:rgba(201,168,76,.12)">📄</div>
+      <span class="inv-tag" style="background:rgba(201,168,76,.12);color:var(--gold)">Renda Fixa</span>
+      <div class="inv-name">Debêntures</div>
+      <div class="inv-desc">Títulos de dívida emitidos por empresas privadas. Rentabilidade superior ao Tesouro com risco moderado.</div>
+      <div class="inv-meta">
+        <div class="inv-risk">
+          <span style="font-size:12px;color:var(--white2)">Risco</span>
+          <div class="risk-dots">
+            <div class="rdot" style="background:var(--neon)"></div>
+            <div class="rdot" style="background:var(--neon)"></div>
+            <div class="rdot" style="background:var(--border)"></div>
+          </div>
+        </div>
+        <div class="inv-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-icon" style="background:rgba(0,200,255,.08)">📈</div>
+      <span class="inv-tag" style="background:rgba(0,200,255,.08);color:#00c8ff">Renda Variável</span>
+      <div class="inv-name">Ações</div>
+      <div class="inv-desc">Torne-se sócio das maiores empresas do Brasil e do mundo. Potencial de retorno superior à inflação.</div>
+      <div class="inv-meta">
+        <div class="inv-risk">
+          <span style="font-size:12px;color:var(--white2)">Risco</span>
+          <div class="risk-dots">
+            <div class="rdot" style="background:#ff9800"></div>
+            <div class="rdot" style="background:#ff9800"></div>
+            <div class="rdot" style="background:#ff9800"></div>
+          </div>
+        </div>
+        <div class="inv-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-icon" style="background:rgba(0,200,255,.08)">🏢</div>
+      <span class="inv-tag" style="background:rgba(0,200,255,.08);color:#00c8ff">Renda Variável</span>
+      <div class="inv-name">Fundos Imobiliários</div>
+      <div class="inv-desc">Invista no mercado imobiliário sem comprar imóveis. Receba aluguéis mensais direto na sua conta.</div>
+      <div class="inv-meta">
+        <div class="inv-risk">
+          <span style="font-size:12px;color:var(--white2)">Risco</span>
+          <div class="risk-dots">
+            <div class="rdot" style="background:#ff9800"></div>
+            <div class="rdot" style="background:#ff9800"></div>
+            <div class="rdot" style="background:var(--border)"></div>
+          </div>
+        </div>
+        <div class="inv-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-icon" style="background:rgba(0,200,255,.08)">🌐</div>
+      <span class="inv-tag" style="background:rgba(0,200,255,.08);color:#00c8ff">Renda Variável</span>
+      <div class="inv-name">ETFs</div>
+      <div class="inv-desc">Fundos que replicam índices como IBOV e S&P 500. Diversificação automática com baixo custo.</div>
+      <div class="inv-meta">
+        <div class="inv-risk">
+          <span style="font-size:12px;color:var(--white2)">Risco</span>
+          <div class="risk-dots">
+            <div class="rdot" style="background:#ff9800"></div>
+            <div class="rdot" style="background:#ff9800"></div>
+            <div class="rdot" style="background:var(--border)"></div>
+          </div>
+        </div>
+        <div class="inv-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-icon" style="background:rgba(255,165,0,.08)">₿</div>
+      <span class="inv-tag" style="background:rgba(255,165,0,.08);color:#ff9800">Cripto</span>
+      <div class="inv-name">Bitcoin & Crypto</div>
+      <div class="inv-desc">A moeda digital descentralizada. Alto risco e alto potencial de retorno. Entenda antes de investir.</div>
+      <div class="inv-meta">
+        <div class="inv-risk">
+          <span style="font-size:12px;color:var(--white2)">Risco</span>
+          <div class="risk-dots">
+            <div class="rdot" style="background:#ff4444"></div>
+            <div class="rdot" style="background:#ff4444"></div>
+            <div class="rdot" style="background:#ff4444"></div>
+          </div>
+        </div>
+        <div class="inv-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-icon" style="background:rgba(255,165,0,.08)">⛓️</div>
+      <span class="inv-tag" style="background:rgba(255,165,0,.08);color:#ff9800">Cripto</span>
+      <div class="inv-name">DeFi & Staking</div>
+      <div class="inv-desc">Finanças descentralizadas. Ganhe rendimentos em cripto sem intermediários bancários tradicionais.</div>
+      <div class="inv-meta">
+        <div class="inv-risk">
+          <span style="font-size:12px;color:var(--white2)">Risco</span>
+          <div class="risk-dots">
+            <div class="rdot" style="background:#ff4444"></div>
+            <div class="rdot" style="background:#ff4444"></div>
+            <div class="rdot" style="background:#ff4444"></div>
+          </div>
+        </div>
+        <div class="inv-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-icon" style="background:rgba(0,255,135,.08)">🌍</div>
+      <span class="inv-tag" style="background:rgba(0,255,135,.08);color:var(--neon)">Internacional</span>
+      <div class="inv-name">Bolsa Americana</div>
+      <div class="inv-desc">S&P 500, Nasdaq e empresas como Apple, Google e Amazon acessíveis direto do Brasil.</div>
+      <div class="inv-meta">
+        <div class="inv-risk">
+          <span style="font-size:12px;color:var(--white2)">Risco</span>
+          <div class="risk-dots">
+            <div class="rdot" style="background:#ff9800"></div>
+            <div class="rdot" style="background:#ff9800"></div>
+            <div class="rdot" style="background:var(--border)"></div>
+          </div>
+        </div>
+        <div class="inv-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-icon" style="background:rgba(0,255,135,.08)">🏠</div>
+      <span class="inv-tag" style="background:rgba(0,255,135,.08);color:var(--neon)">Internacional</span>
+      <div class="inv-name">REITs</div>
+      <div class="inv-desc">Equivalente americano dos FIIs. Invista em imóveis dos EUA e receba dividendos em dólar.</div>
+      <div class="inv-meta">
+        <div class="inv-risk">
+          <span style="font-size:12px;color:var(--white2)">Risco</span>
+          <div class="risk-dots">
+            <div class="rdot" style="background:#ff9800"></div>
+            <div class="rdot" style="background:#ff9800"></div>
+            <div class="rdot" style="background:var(--border)"></div>
+          </div>
+        </div>
+        <div class="inv-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-icon" style="background:rgba(201,168,76,.08)">🥇</div>
+      <span class="inv-tag" style="background:rgba(201,168,76,.08);color:var(--gold)">Alternativos</span>
+      <div class="inv-name">Ouro & Commodities</div>
+      <div class="inv-desc">Ativos de proteção contra inflação e crises. Reserva de valor há milênios, ainda relevante hoje.</div>
+      <div class="inv-meta">
+        <div class="inv-risk">
+          <span style="font-size:12px;color:var(--white2)">Risco</span>
+          <div class="risk-dots">
+            <div class="rdot" style="background:#ff9800"></div>
+            <div class="rdot" style="background:var(--border)"></div>
+            <div class="rdot" style="background:var(--border)"></div>
+          </div>
+        </div>
+        <div class="inv-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="inv-card" style="border-color:var(--border2);background:linear-gradient(135deg,rgba(201,168,76,.06),var(--glass))">
+      <div class="inv-icon" style="background:rgba(201,168,76,.15)">✨</div>
+      <span class="inv-tag" style="background:rgba(201,168,76,.15);color:var(--gold)">+40 tipos</span>
+      <div class="inv-name">Ver todos</div>
+      <div class="inv-desc">Previdência, BDRs, Swing Trade, Day Trade, Stablecoins, Small Caps, Fundos Multimercado e mais.</div>
+      <div class="inv-meta">
+        <div></div>
+        <div class="inv-arrow" style="border-color:var(--gold);color:var(--gold)">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IA SECTION -->
+<section class="section reveal" style="background:var(--black2);border-top:1px solid var(--border)">
+  <p class="section-label">IA Consultora</p>
+  <h2 class="section-title">Sua carteira ideal,<br><span style="background:linear-gradient(135deg,var(--neon),var(--neon2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">criada pela IA.</span></h2>
+  <p class="section-sub">Informe seus dados e receba uma recomendação personalizada de como distribuir seus investimentos.</p>
+  <div class="ia-wrap">
+    <div class="ia-inner">
+      <div class="ia-form">
+        <div>
+          <div class="ia-label">Valor disponível para investir</div>
+          <input class="ia-input" id="ia-valor" type="text" placeholder="Ex: R$ 5.000" value="R$ 5.000">
+        </div>
+        <div>
+          <div class="ia-label">Perfil de risco</div>
+          <select class="ia-select" id="ia-perfil">
+            <option value="">Selecione seu perfil</option>
+            <option value="conservador">Conservador – Segurança acima de tudo</option>
+            <option value="moderado" selected>Moderado – Equilíbrio entre risco e retorno</option>
+            <option value="arrojado">Arrojado – Aceito mais risco por mais retorno</option>
+          </select>
+        </div>
+        <div>
+          <div class="ia-label">Objetivo financeiro</div>
+          <select class="ia-select" id="ia-objetivo">
+            <option value="reserva" selected>Reserva de emergência</option>
+            <option value="aposentadoria">Aposentadoria</option>
+            <option value="curto">Objetivo de curto prazo (1-2 anos)</option>
+            <option value="patrimonio">Construção de patrimônio</option>
+          </select>
+        </div>
+        <div>
+          <div class="ia-label">Prazo do investimento</div>
+          <select class="ia-select" id="ia-prazo">
+            <option>Menos de 1 ano</option>
+            <option selected>1 a 3 anos</option>
+            <option>3 a 10 anos</option>
+            <option>Mais de 10 anos</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="gerarIA()" style="width:100%;justify-content:center">
+          ✨ Gerar minha carteira ideal
+        </button>
+      </div>
+      <div class="ia-result" id="ia-result">
+        <div class="ia-placeholder">⬅ Preencha seus dados e clique em <strong>"Gerar minha carteira"</strong> para ver sua recomendação personalizada.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATORS -->
+<section class="section reveal" id="calculadoras" style="background:var(--black3);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <p class="section-label">Simuladores</p>
+  <h2 class="section-title">Veja seu dinheiro<br>crescer no tempo.</h2>
+  <p class="section-sub">Calculadoras interativas com gráficos em tempo real. Simule cenários reais e tome decisões melhores.</p>
+  <div class="calc-grid">
+    <div class="calc-box">
+      <div class="calc-title"><span>📊</span> Juros Compostos</div>
+      <div class="calc-row">
+        <div class="calc-label"><span>Capital inicial</span><span style="color:var(--white);font-weight:600" id="lbl-cap">R$ 10.000</span></div>
+        <input type="range" class="calc-slider" id="sl-cap" min="1000" max="100000" step="1000" value="10000" oninput="updateCalc()">
+      </div>
+      <div class="calc-row">
+        <div class="calc-label"><span>Taxa anual</span><span style="color:var(--white);font-weight:600" id="lbl-taxa">12% a.a.</span></div>
+        <input type="range" class="calc-slider" id="sl-taxa" min="2" max="30" step="0.5" value="12" oninput="updateCalc()">
+      </div>
+      <div class="calc-row">
+        <div class="calc-label"><span>Período</span><span style="color:var(--white);font-weight:600" id="lbl-anos">10 anos</span></div>
+        <input type="range" class="calc-slider" id="sl-anos" min="1" max="40" step="1" value="10" oninput="updateCalc()">
+      </div>
+      <div class="calc-result">
+        <div class="calc-big" id="calc-total">R$ 31.058</div>
+        <div class="calc-label2">Valor final estimado</div>
+        <div class="bar-chart" id="bar-chart"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--white2)">
+          <span>Investido: <span style="color:var(--white);font-weight:600" id="c-invest">R$ 10k</span></span>
+          <span>Juros: <span style="color:var(--neon);font-weight:600" id="c-juros">+R$ 21k</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-box">
+      <div class="calc-title"><span>🎯</span> Independência Financeira</div>
+      <div class="calc-row">
+        <div class="calc-label"><span>Renda mensal desejada</span><span style="color:var(--white);font-weight:600" id="lbl-renda">R$ 10.000/mês</span></div>
+        <input type="range" class="calc-slider" id="sl-renda" min="2000" max="50000" step="1000" value="10000" oninput="updateIF()">
+      </div>
+      <div class="calc-row">
+        <div class="calc-label"><span>Rentabilidade esperada</span><span style="color:var(--white);font-weight:600" id="lbl-rent">10% a.a.</span></div>
+        <input type="range" class="calc-slider" id="sl-rent" min="4" max="20" step="0.5" value="10" oninput="updateIF()">
+      </div>
+      <div class="calc-row">
+        <div class="calc-label"><span>Aporte mensal</span><span style="color:var(--white);font-weight:600" id="lbl-aporte">R$ 2.000</span></div>
+        <input type="range" class="calc-slider" id="sl-aporte" min="200" max="10000" step="200" value="2000" oninput="updateIF()">
+      </div>
+      <div class="calc-result">
+        <div class="calc-big" id="if-total">R$ 1.200.000</div>
+        <div class="calc-label2">Patrimônio necessário</div>
+        <div style="display:flex;justify-content:space-between;margin-top:16px;font-size:13px">
+          <div style="text-align:center">
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:20px;color:var(--gold)" id="if-anos">—</div>
+            <div style="color:var(--white2);font-size:12px">Anos para chegar lá</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:20px;color:var(--neon)" id="if-total-inv">—</div>
+            <div style="color:var(--white2);font-size:12px">Total investido</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING TRAIL -->
+<section class="section reveal" id="trilhas">
+  <p class="section-label">Jornada</p>
+  <h2 class="section-title">Do zero ao investidor<br>em 4 etapas.</h2>
+  <p class="section-sub">Trilhas de aprendizado gratuitas, do básico ao avançado, com conteúdo prático e didático.</p>
+  <div class="trail-grid">
+    <div class="trail-item">
+      <div class="trail-num active">1</div>
+      <div class="trail-name">Fundamentos</div>
+      <div class="trail-sub">Entenda juros, inflação e como funciona o mercado financeiro</div>
+    </div>
+    <div class="trail-item">
+      <div class="trail-num">2</div>
+      <div class="trail-name">Renda Fixa</div>
+      <div class="trail-sub">Tesouro, CDB, LCI — comece com segurança e previsibilidade</div>
+    </div>
+    <div class="trail-item">
+      <div class="trail-num">3</div>
+      <div class="trail-name">Diversificação</div>
+      <div class="trail-sub">Ações, FIIs e ETFs para construir patrimônio de verdade</div>
+    </div>
+    <div class="trail-item">
+      <div class="trail-num">4</div>
+      <div class="trail-name">Avançado</div>
+      <div class="trail-sub">Cripto, internacional e estratégias para investidores experientes</div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMIFICATION -->
+<section class="section reveal" style="background:var(--black2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <p class="section-label">Gamificação</p>
+  <h2 class="section-title">Aprenda e suba de nível.</h2>
+  <p class="section-sub">Ganhe XP ao estudar, complete desafios e colecione medalhas. Aprender nunca foi tão viciante.</p>
+  <div class="xp-bar-wrap">
+    <div class="xp-header">
+      <div>
+        <div class="xp-level">Nível 7 — Investidor Bronze</div>
+        <div class="xp-num">3.240 <span style="font-size:20px;color:var(--white2)">XP</span></div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:13px;color:var(--white2)">Próximo nível</div>
+        <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--gold)">760 XP</div>
+      </div>
+    </div>
+    <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+    <div class="xp-sub">3.240 / 4.000 XP para Nível 8 — Investidor Prata</div>
+    <div class="medals-grid">
+      <div class="medal earned"><div class="medal-icon">🎯</div><div class="medal-name">Primeiro Aporte</div></div>
+      <div class="medal earned"><div class="medal-icon">📚</div><div class="medal-name">Leitor Ávido</div></div>
+      <div class="medal earned"><div class="medal-icon">🏆</div><div class="medal-name">Quiz Master</div></div>
+      <div class="medal earned"><div class="medal-icon">💰</div><div class="medal-name">Renda Fixa</div></div>
+      <div class="medal"><div class="medal-icon">₿</div><div class="medal-name">Cripto Trader</div></div>
+      <div class="medal"><div class="medal-icon">🌍</div><div class="medal-name">Global Investor</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPS -->
+<section class="section reveal" id="apps">
+  <p class="section-label">Melhores Apps</p>
+  <h2 class="section-title">Onde colocar seu<br>dinheiro pra trabalhar.</h2>
+  <p class="section-sub">Comparamos os melhores apps de investimento do Brasil e do mundo para você escolher com segurança.</p>
+  <div class="apps-grid">
+    <div class="app-card">
+      <div class="app-logo" style="background:linear-gradient(135deg,#8A05BE,#6204A0);color:white">Nu</div>
+      <div class="app-name">Nubank</div>
+      <div class="app-type">Banco Digital</div>
+      <div class="app-score">⭐ 4.8 · Iniciante</div>
+    </div>
+    <div class="app-card">
+      <div class="app-logo" style="background:linear-gradient(135deg,#00A859,#007A41);color:white;font-size:14px">XP</div>
+      <div class="app-name">XP Investimentos</div>
+      <div class="app-type">Corretora</div>
+      <div class="app-score">⭐ 4.6 · Avançado</div>
+    </div>
+    <div class="app-card">
+      <div class="app-logo" style="background:linear-gradient(135deg,#EC7000,#C55F00);color:white">In</div>
+      <div class="app-name">Inter</div>
+      <div class="app-type">Banco Digital</div>
+      <div class="app-score">⭐ 4.5 · Iniciante</div>
+    </div>
+    <div class="app-card">
+      <div class="app-logo" style="background:linear-gradient(135deg,#1B9E3E,#157A2E);color:white;font-size:13px">Rico</div>
+      <div class="app-name">Rico</div>
+      <div class="app-type">Corretora</div>
+      <div class="app-score">⭐ 4.4 · Iniciante</div>
+    </div>
+    <div class="app-card">
+      <div class="app-logo" style="background:linear-gradient(135deg,#F0B90B,#D9A00A);color:#1a1a1a">B</div>
+      <div class="app-name">Binance</div>
+      <div class="app-type">Crypto Exchange</div>
+      <div class="app-score">⭐ 4.4 · Intermediário</div>
+    </div>
+    <div class="app-card">
+      <div class="app-logo" style="background:linear-gradient(135deg,#1652F0,#0D3CC0);color:white">CB</div>
+      <div class="app-name">Coinbase</div>
+      <div class="app-type">Crypto Exchange</div>
+      <div class="app-score">⭐ 4.3 · Iniciante</div>
+    </div>
+    <div class="app-card">
+      <div class="app-logo" style="background:linear-gradient(135deg,#1B6BD8,#1255B0);color:white">Av</div>
+      <div class="app-name">Avenue</div>
+      <div class="app-type">Internacional</div>
+      <div class="app-score">⭐ 4.5 · Intermediário</div>
+    </div>
+    <div class="app-card">
+      <div class="app-logo" style="background:linear-gradient(135deg,#FF6B35,#E0541A);color:white;font-size:12px">No</div>
+      <div class="app-name">Nomad</div>
+      <div class="app-type">Internacional</div>
+      <div class="app-score">⭐ 4.3 · Iniciante</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCAM SECTION -->
+<section class="section reveal" style="background:var(--black3);border-top:1px solid var(--border)" id="mercado">
+  <p class="section-label" style="color:#ff6b6b">⚠️ Atenção</p>
+  <h2 class="section-title">Não caia em golpes.<br><span style="color:#ff6b6b">Aprenda a se proteger.</span></h2>
+  <p class="section-sub">Antes de investir, saiba identificar pirâmides, esquemas fraudulentos e fake gurus que prejudicam iniciantes.</p>
+  <div class="scam-grid">
+    <div class="scam-card">
+      <div class="scam-icon">⛓️</div>
+      <div class="scam-title">Pirâmides Financeiras</div>
+      <div class="scam-desc">Esquemas onde os retornos vêm de novos participantes, não de investimentos reais. Inevitavelmente colapsam e quem entra por último perde tudo.</div>
+    </div>
+    <div class="scam-card">
+      <div class="scam-icon">🎰</div>
+      <div class="scam-title">Apostas Disfarçadas</div>
+      <div class="scam-desc">Binary options, forex duvidoso e plataformas offshore que prometem lucros garantidos com risco zero. Não existem retornos garantidos em renda variável.</div>
+    </div>
+    <div class="scam-card">
+      <div class="scam-icon">📱</div>
+      <div class="scam-title">Fake Gurus</div>
+      <div class="scam-desc">Influencers que vendem "métodos secretos" enquanto ganham dinheiro com suas inscrições, não com investimentos reais. Desconfie de promessas de enriquecimento rápido.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="foot-brand">Invest<span>Smart</span></div>
+    <div class="foot-tagline">Educação financeira gratuita para todos os jovens brasileiros. Do zero ao investidor independente.</div>
+  </div>
+  <div class="foot-col">
+    <h4>Investimentos</h4>
+    <a href="#">Tesouro Direto</a>
+    <a href="#">Ações</a>
+    <a href="#">Fundos Imobiliários</a>
+    <a href="#">Bitcoin</a>
+    <a href="#">ETFs</a>
+    <a href="#">Ver todos</a>
+  </div>
+  <div class="foot-col">
+    <h4>Plataforma</h4>
+    <a href="#">Calculadoras</a>
+    <a href="#">IA Consultora</a>
+    <a href="#">Trilhas</a>
+    <a href="#">Gamificação</a>
+    <a href="#">Melhores Apps</a>
+  </div>
+  <div class="foot-col">
+    <h4>Empresa</h4>
+    <a href="#">Nossa Missão</a>
+    <a href="#">Privacidade</a>
+    <a href="#">Termos de Uso</a>
+    <a href="#">Contato</a>
+    <a href="#">Blog</a>
+  </div>
+</footer>
+<div class="foot-bottom">
+  <span>© 2025 InvestSmart · Educação financeira gratuita para todos</span>
+  <span>Feito com <span class="neon-tag">❤</span> para jovens investidores brasileiros</span>
+</div>
+
+<script>
+// ==================== CURSOR ====================
+const cur = document.getElementById('cur');
+const curR = document.getElementById('curRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = (mx - 4) + 'px';
+  cur.style.top = (my - 4) + 'px';
+});
+(function animR() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  curR.style.left = (rx - 18) + 'px';
+  curR.style.top = (ry - 18) + 'px';
+  requestAnimationFrame(animR);
+})();
+
+// ==================== NAV SCROLL ====================
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ==================== COUNTER ANIMATION ====================
+function animCount(el, target, suffix, dur) {
+  let start = null;
+  const step = t => {
+    if (!start) start = t;
+    const p = Math.min((t - start) / dur, 1);
+    const val = Math.floor(p * target);
+    el.textContent = val.toLocaleString('pt-BR') + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+setTimeout(() => {
+  animCount(document.getElementById('s1'), 182000, '', 1500);
+  animCount(document.getElementById('s2'), 47, '', 1200);
+  animCount(document.getElementById('s3'), 100, '%', 1000);
+  animCount(document.getElementById('s4'), 2800000, '', 1800);
+}, 200);
+
+// ==================== REVEAL ON SCROLL ====================
+const revEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+revEls.forEach(el => obs.observe(el));
+
+// ==================== JUROS COMPOSTOS ====================
+function fmt(n) {
+  return 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+}
+
+function updateCalc() {
+  const cap = +document.getElementById('sl-cap').value;
+  const taxa = +document.getElementById('sl-taxa').value / 100;
+  const anos = +document.getElementById('sl-anos').value;
+  document.getElementById('lbl-cap').textContent = fmt(cap);
+  document.getElementById('lbl-taxa').textContent = document.getElementById('sl-taxa').value + '% a.a.';
+  document.getElementById('lbl-anos').textContent = anos + ' anos';
+  const total = cap * Math.pow(1 + taxa, anos);
+  document.getElementById('calc-total').textContent = fmt(total);
+  document.getElementById('c-invest').textContent = 'R$ ' + Math.round(cap / 1000) + 'k';
+  document.getElementById('c-juros').textContent = '+R$ ' + Math.round((total - cap) / 1000) + 'k';
+  const chart = document.getElementById('bar-chart');
+  chart.innerHTML = '';
+  const steps = Math.min(anos, 12);
+  for (let i = 1; i <= steps; i++) {
+    const yr = Math.round((i / steps) * anos);
+    const v = cap * Math.pow(1 + taxa, yr);
+    const h = Math.round((v / total) * 72);
+    const b = document.createElement('div');
+    b.className = 'bar';
+    b.style.height = h + 'px';
+    chart.appendChild(b);
+  }
+}
+updateCalc();
+
+// ==================== INDEPENDÊNCIA FINANCEIRA ====================
+function updateIF() {
+  const renda = +document.getElementById('sl-renda').value;
+  const rent = +document.getElementById('sl-rent').value / 100;
+  const aporte = +document.getElementById('sl-aporte').value;
+  document.getElementById('lbl-renda').textContent = fmt(renda) + '/mês';
+  document.getElementById('lbl-rent').textContent = document.getElementById('sl-rent').value + '% a.a.';
+  document.getElementById('lbl-aporte').textContent = fmt(aporte);
+  const patrimonio = (renda * 12) / rent;
+  document.getElementById('if-total').textContent = fmt(patrimonio);
+  const taxaM = rent / 12;
+  let acc = 0, m = 0;
+  while (acc < patrimonio && m < 600) { acc = acc * (1 + taxaM) + aporte; m++; }
+  const anos = Math.ceil(m / 12);
+  document.getElementById('if-anos').textContent = m < 600 ? anos + ' anos' : '50+ anos';
+  document.getElementById('if-total-inv').textContent = fmt(aporte * m);
+}
+updateIF();
+
+// ==================== IA CONSULTORA ====================
+function gerarIA() {
+  const perfil = document.getElementById('ia-perfil').value;
+  const objetivo = document.getElementById('ia-objetivo').value;
+  const res = document.getElementById('ia-result');
+  res.innerHTML = '<div style="text-align:center;color:var(--neon);font-size:14px">✨ Analisando seu perfil financeiro...</div>';
+
+  const carteiras = {
+    conservador: {
+      reserva: [
+        { n: 'Tesouro Selic', p: 40, s: 'Máxima segurança, liquidez diária' },
+        { n: 'CDB FGC', p: 35, s: 'Rentabilidade acima da poupança' },
+        { n: 'LCI / LCA', p: 15, s: 'Isento de IR, boa liquidez' },
+        { n: 'Fundo DI', p: 10, s: 'Diversificação adicional' }
+      ],
+      aposentadoria: [
+        { n: 'IPCA+ 2035', p: 50, s: 'Proteção contra inflação' },
+        { n: 'CDB longo prazo', p: 30, s: 'Rentabilidade previsível' },
+        { n: 'FIIs diversificados', p: 20, s: 'Renda passiva mensal' }
+      ],
+      curto: [
+        { n: 'Tesouro Selic', p: 60, s: 'Liquidez total, segurança máxima' },
+        { n: 'CDB liquidez diária', p: 40, s: 'Resgate a qualquer momento' }
+      ],
+      patrimonio: [
+        { n: 'IPCA+ longo', p: 50, s: 'Proteção real contra inflação' },
+        { n: 'CDB / LCI', p: 30, s: 'Renda fixa premium' },
+        { n: 'FIIs', p: 20, s: 'Renda passiva imobiliária' }
+      ]
+    },
+    moderado: {
+      reserva: [
+        { n: 'Tesouro Selic', p: 30, s: 'Base de segurança' },
+        { n: 'CDB / LCI', p: 25, s: 'Renda fixa premium' },
+        { n: 'FIIs', p: 25, s: 'Renda imobiliária mensal' },
+        { n: 'ETF BOVA11', p: 20, s: 'Exposição à bolsa brasileira' }
+      ],
+      aposentadoria: [
+        { n: 'IPCA+ longo', p: 35, s: 'Proteção inflacionária' },
+        { n: 'FIIs diversificados', p: 30, s: 'Dividendos mensais' },
+        { n: 'Ações blue chips', p: 25, s: 'Crescimento de longo prazo' },
+        { n: 'ETFs internacionais', p: 10, s: 'Diversificação global' }
+      ],
+      curto: [
+        { n: 'CDB / LCI', p: 50, s: 'Boa rentabilidade, segurança' },
+        { n: 'Tesouro Prefixado', p: 30, s: 'Taxa travada e previsível' },
+        { n: 'FIIs de papel', p: 20, s: 'Dividendos mensais' }
+      ],
+      patrimonio: [
+        { n: 'Ações IBOV', p: 35, s: 'Crescimento e dividendos' },
+        { n: 'FIIs', p: 25, s: 'Renda passiva imobiliária' },
+        { n: 'IPCA+', p: 25, s: 'Proteção da inflação' },
+        { n: 'ETFs EUA', p: 15, s: 'Exposição ao dólar' }
+      ]
+    },
+    arrojado: {
+      reserva: [
+        { n: 'CDB liquidez', p: 20, s: 'Reserva mínima de emergência' },
+        { n: 'Ações', p: 35, s: 'Alto potencial de retorno' },
+        { n: 'ETFs S&P 500', p: 25, s: 'Diversificação global' },
+        { n: 'Bitcoin', p: 10, s: 'Exposição digital moderada' },
+        { n: 'FIIs', p: 10, s: 'Renda passiva' }
+      ],
+      patrimonio: [
+        { n: 'Ações individuais', p: 35, s: 'Alto potencial de retorno' },
+        { n: 'ETFs IBOV/S&P', p: 25, s: 'Diversificação ampla' },
+        { n: 'Bitcoin / Crypto', p: 15, s: 'Exposição digital (alto risco)' },
+        { n: 'FIIs', p: 15, s: 'Renda passiva mensal' },
+        { n: 'Renda Fixa', p: 10, s: 'Proteção base da carteira' }
+      ],
+      aposentadoria: [
+        { n: 'Ações growth', p: 40, s: 'Crescimento agressivo longo prazo' },
+        { n: 'ETFs internacionais', p: 25, s: 'Diversificação global em dólar' },
+        { n: 'FIIs', p: 20, s: 'Renda passiva crescente' },
+        { n: 'Cripto (BTC/ETH)', p: 10, s: 'Exposição de alto risco/retorno' },
+        { n: 'IPCA+', p: 5, s: 'Proteção mínima de inflação' }
+      ],
+      curto: [
+        { n: 'CDB / LCI', p: 40, s: 'Base segura para o prazo' },
+        { n: 'FIIs', p: 35, s: 'Renda + valorização' },
+        { n: 'Ações dividendos', p: 25, s: 'Renda passiva trimestral' }
+      ]
+    }
+  };
+
+  setTimeout(() => {
+    const p = perfil || 'moderado';
+    const o = objetivo || 'reserva';
+    const opts = (carteiras[p] && (carteiras[p][o] || Object.values(carteiras[p])[0])) || carteiras.moderado.reserva;
+    let html = `<div class="ia-result-title"><div class="ia-spark">✨</div>Carteira Personalizada</div><div class="reco-list">`;
+    opts.forEach(item => {
+      html += `<div class="reco-item"><div class="reco-pct">${item.p}%</div><div><div class="reco-name">${item.n}</div><div class="reco-sub">${item.s}</div></div></div>`;
+    });
+    html += `</div><div style="margin-top:16px;padding:12px;background:rgba(0,255,135,.05);border-radius:10px;border:1px solid rgba(0,255,135,.15);font-size:12px;color:var(--white2);line-height:1.6"><strong style="color:var(--neon)">💡 Dica da IA:</strong> Revise sua carteira a cada 6 meses e rebalanceie conforme seus objetivos evoluem. Comece devagar e aumente gradualmente.</div>`;
+    res.innerHTML = html;
+  }, 1400);
+}
+
+// ==================== XP BAR ====================
+setTimeout(() => {
+  document.getElementById('xp-fill').style.width = '64%';
+}, 600);
+</script>
+</body>
+</html>
