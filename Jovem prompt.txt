@@ -1,0 +1,613 @@
+Crie uma plataforma web completa de educação financeira moderna chamada “InvestSmart”.
+
+==================================================
+OBJETIVO DO PROJETO
+===================
+
+A plataforma NÃO deve vender cursos.
+
+O objetivo principal é ensinar jovens e iniciantes sobre TODOS os tipos de investimentos existentes no mercado financeiro de forma simples, moderna, prática e profissional.
+
+A plataforma deve funcionar como:
+
+* uma central completa de educação financeira
+* uma plataforma moderna de aprendizado
+* um guia interativo de investimentos
+* uma experiência gamificada
+* uma ferramenta prática de simulação financeira
+
+O foco principal é:
+
+* educação financeira
+* acessibilidade
+* visual premium
+* experiência intuitiva
+* ensinar jovens a investir corretamente
+
+==================================================
+ESTILO VISUAL
+=============
+
+O design deve ser extremamente moderno, premium e tecnológico.
+
+Referências:
+
+* Nubank
+* Inter
+* XP Investimentos
+* Binance
+* TradingView
+* Apple
+* Stripe
+
+Paleta:
+
+* preto
+* dourado
+* verde neon
+* glassmorphism
+* visual clean
+* sombras suaves
+* animações modernas
+* efeitos futuristas
+
+O site deve ser:
+
+* totalmente responsivo
+* rápido
+* elegante
+* visualmente impressionante
+
+==================================================
+TECNOLOGIAS
+===========
+
+Utilizar:
+
+* React
+* Next.js
+* TailwindCSS
+* Framer Motion
+* Firebase ou Supabase
+* API financeira
+* IA integrada
+* gráficos animados
+* dark mode
+* autenticação completa
+
+==================================================
+HOME PAGE
+=========
+
+Criar uma home extremamente moderna contendo:
+
+* Hero section cinematográfica
+* Frase principal:
+  “Aprenda a investir seu dinheiro da maneira certa.”
+* Fundo animado
+* Estatísticas financeiras animadas
+* Cards dos principais investimentos
+* Notícias financeiras em tempo real
+* Seção “Comece do zero”
+* Botões modernos
+* Efeitos premium
+* Animações suaves
+
+==================================================
+ÁREA DE INVESTIMENTOS
+=====================
+
+Criar uma página individual para CADA tipo de investimento existente.
+
+Cada página deve conter:
+
+* O que é
+* Como funciona
+* Vantagens
+* Desvantagens
+* Riscos
+* Perfil ideal
+* Rentabilidade média
+* Liquidez
+* Tributação
+* Estratégias
+* Simulações
+* Gráficos
+* Comparações
+* Exemplos reais
+* Erros comuns
+* Nível de risco
+* Dicas práticas
+
+==================================================
+VÍDEOS DO YOUTUBE
+=================
+
+Cada página de investimento deve possuir uma seção chamada:
+
+“Vídeo explicativo”
+
+Adicionar um vídeo incorporado do YouTube relacionado ao investimento.
+
+Exemplos:
+
+* vídeo sobre Tesouro Direto
+* vídeo sobre ações
+* vídeo sobre FIIs
+* vídeo sobre Bitcoin
+* vídeo sobre ETFs
+
+O vídeo deve aparecer em um card moderno com:
+
+* bordas arredondadas
+* efeito glassmorphism
+* sombra
+* layout responsivo
+* título explicativo
+
+==================================================
+LISTA COMPLETA DE INVESTIMENTOS
+===============================
+
+Adicionar TODOS os principais investimentos:
+
+RENDA FIXA:
+ATUALIZAÇÃO IMPORTANTE — ESTRUTURA DAS TELAS DE INVESTIMENTOS
+
+Cada tipo de investimento deve possuir SUA PRÓPRIA TELA/PÁGINA EXCLUSIVA.
+
+NÃO criar apenas uma página genérica de investimentos.
+
+Cada investimento precisa ter uma página individual completa e personalizada.
+
+==================================================
+EXEMPLOS DE TELAS INDIVIDUAIS
+=============================
+
+Criar páginas separadas para:
+
+* Tesouro Direto
+* CDB
+* LCI
+* LCA
+* Debêntures
+* Ações
+* ETFs
+* Fundos Imobiliários
+* Dividendos
+* Swing Trade
+* Day Trade
+* Bitcoin
+* Ethereum
+* Stablecoins
+* Ouro
+* Dólar
+* REITs
+* Previdência privada
+* Commodities
+* Blockchain
+* DeFi
+* NFTs
+* Bolsa americana
+* e todos os outros investimentos citados anteriormente
+
+==================================================
+ESTRUTURA DE CADA TELA
+======================
+
+Cada página individual deve conter:
+
+* banner moderno personalizado
+* animações exclusivas
+* identidade visual relacionada ao investimento
+* gráfico interativo
+* explicação completa
+* vídeo do YouTube incorporado
+* nível de risco
+* rentabilidade média
+* comparação com outros investimentos
+* vantagens
+* desvantagens
+* estratégias
+* perguntas frequentes
+* simulador relacionado
+* curiosidades
+* dicas práticas
+* melhores aplicativos para investir naquele investimento
+* indicação de corretoras
+* botão “Adicionar aos favoritos”
+* botão “Simular investimento”
+* recomendação da IA
+* notícias relacionadas ao investimento
+
+==================================================
+EXEMPLO
+=======
+
+Na página de Bitcoin:
+
+* fundo tecnológico futurista
+* gráfico de preço do Bitcoin
+* vídeo explicando Bitcoin
+* explicação sobre blockchain
+* riscos do mercado cripto
+* comparação com Ethereum
+* melhores exchanges
+* simulação de valorização
+* notícias do mercado crypto
+
+Na página de Tesouro Direto:
+
+* visual mais seguro e institucional
+* explicação sobre renda fixa
+* comparação entre Selic, IPCA+ e Prefixado
+* simulador de rendimento
+* vídeo explicativo
+* corretoras recomendadas
+
+==================================================
+ROTEAMENTO
+==========
+
+Criar sistema de rotas individuais.
+
+Exemplo:
+
+* /investimentos/bitcoin
+* /investimentos/acoes
+* /investimentos/tesouro-direto
+* /investimentos/etfs
+* /investimentos/fundos-imobiliarios
+
+==================================================
+OBJETIVO
+========
+
+Cada investimento deve parecer uma mini plataforma própria dentro do sistema.
+
+As páginas precisam ser extremamente completas, modernas, educativas e interativas.
+
+* Tesouro Direto
+* Selic
+* IPCA+
+* Prefixado
+* CDB
+* LCI
+* LCA
+* Debêntures
+* CRI
+* CRA
+* Poupança
+
+RENDA VARIÁVEL:
+
+* Ações
+* ETFs
+* Fundos Imobiliários
+* BDRs
+* Small Caps
+* Dividendos
+* Swing Trade
+* Day Trade
+
+FUNDOS:
+
+* Fundos multimercado
+* Fundos cambiais
+* Fundos de ações
+* Hedge funds
+
+CRIPTOMOEDAS:
+
+* Bitcoin
+* Ethereum
+* Altcoins
+* Stablecoins
+* Staking
+* DeFi
+* NFTs
+* Blockchain
+
+INTERNACIONAIS:
+
+* Bolsa americana
+* REITs
+* ETFs internacionais
+
+OUTROS:
+
+* Ouro
+* Dólar
+* Commodities
+* Previdência privada
+* Seguro de vida resgatável
+* Investimentos alternativos
+
+==================================================
+IA CONSULTORA FINANCEIRA
+========================
+
+Criar uma área com IA integrada.
+
+O usuário poderá informar:
+
+* valor que deseja investir
+* renda mensal
+* perfil de risco
+* objetivos financeiros
+* prazo do investimento
+
+A IA deve:
+
+* recomendar os melhores investimentos
+* explicar os motivos
+* mostrar riscos
+* mostrar rentabilidade estimada
+* recomendar porcentagem ideal da carteira
+* indicar corretoras e aplicativos
+* sugerir estratégias
+
+A IA deve agir como um consultor financeiro educativo.
+
+==================================================
+CALCULADORAS FINANCEIRAS
+========================
+
+Adicionar calculadoras modernas:
+
+* Juros compostos
+* Dividendos
+* Aportes mensais
+* Independência financeira
+* Simulador de aposentadoria
+* Simulador de ações
+* Simulador de FIIs
+* Simulador de criptomoedas
+* Simulador de inflação
+
+Mostrar gráficos animados em tempo real.
+
+==================================================
+ÁREA DE APRENDIZADO
+===================
+
+A plataforma NÃO deve vender cursos.
+
+Substituir qualquer ideia de cursos por:
+
+* trilhas de aprendizado
+* guias educativos
+* módulos explicativos
+* biblioteca financeira
+* aulas educativas gratuitas
+* conteúdos passo a passo
+* jornada do investidor iniciante
+
+==================================================
+GAMIFICAÇÃO
+===========
+
+Criar sistema gamificado contendo:
+
+* XP de aprendizado
+* níveis
+* medalhas
+* conquistas
+* desafios
+* missões diárias
+* ranking
+* quizzes financeiros
+
+==================================================
+LOGIN E CADASTRO
+================
+
+Criar sistema completo de autenticação.
+
+O usuário deve poder:
+
+* criar conta
+* fazer login
+* recuperar senha
+* editar perfil
+* alterar foto
+* salvar favoritos
+* salvar simulações
+* salvar metas financeiras
+
+==================================================
+PERFIL DO USUÁRIO
+=================
+
+Criar página “Meu Perfil”.
+
+Ela deve conter:
+
+* nome
+* foto
+* idade
+* perfil de investidor
+* objetivo financeiro
+* progresso de aprendizado
+* vídeos assistidos
+* simuladores usados
+* favoritos
+* metas financeiras
+* histórico da IA
+* medalhas e conquistas
+
+==================================================
+DASHBOARD PERSONALIZADO
+=======================
+
+Após login, mostrar:
+
+* mensagem de boas-vindas
+* progresso financeiro
+* nível do usuário
+* investimentos favoritos
+* últimas páginas estudadas
+* vídeos recomendados
+* sugestões da IA
+* metas financeiras
+* simuladores recentes
+* carteira simulada
+
+==================================================
+ÁREA DE MELHORES APPS DE INVESTIMENTO
+=====================================
+
+Criar uma página chamada:
+
+“Melhores Apps de Investimento”
+
+Mostrar os principais:
+
+* bancos digitais
+* corretoras
+* apps de criptomoedas
+* plataformas internacionais
+
+Cada app deve conter:
+
+* nome
+* logo
+* descrição
+* vantagens
+* desvantagens
+* taxas
+* tipos de investimento
+* nota dos usuários
+* nível ideal
+* comparação com concorrentes
+
+Adicionar filtros:
+
+* melhor para iniciantes
+* menor taxa
+* melhor para ações
+* melhor para renda fixa
+* melhor para criptomoedas
+* melhor para investimento internacional
+
+Exemplos:
+
+* Nubank
+* Inter
+* XP Investimentos
+* Rico
+* Clear
+* Binance
+* Coinbase
+* Avenue
+* Nomad
+
+==================================================
+NOTÍCIAS E MERCADO
+==================
+
+Adicionar:
+
+* notícias financeiras
+* cotação de moedas
+* Fear & Greed Index
+* Bitcoin em tempo real
+* bolsa em tempo real
+* calendário econômico
+
+==================================================
+FUNCIONALIDADES EXTRAS
+======================
+
+Adicionar:
+
+* simulador “fiquei rico ou quebrei”
+* carteira virtual com dinheiro fictício
+* simulador da bolsa
+* perfil psicológico financeiro
+* comparador de investimentos
+* radar de oportunidades
+* planejamento financeiro
+* controle de gastos
+* simulador “e se”
+* mapa mundial financeiro
+* área explicando golpes financeiros
+* explicações sobre imposto de renda
+* explicações sobre como começar a investir
+
+==================================================
+ÁREA DE GOLPES FINANCEIROS
+==========================
+
+Criar uma seção ensinando:
+
+* golpes financeiros
+* pirâmides
+* golpes crypto
+* fake gurus
+* apostas disfarçadas de investimento
+* fraudes financeiras
+
+==================================================
+BANCO DE DADOS
+==============
+
+Criar estrutura de banco de dados completa.
+
+Usuários:
+
+* id
+* nome
+* email
+* senha criptografada
+* foto
+* idade
+* perfil de risco
+* objetivo financeiro
+
+Progresso:
+
+* usuário
+* investimento estudado
+* percentual concluído
+* vídeos assistidos
+
+Simulações:
+
+* valor investido
+* investimento
+* prazo
+* resultado estimado
+
+Favoritos:
+
+* investimentos favoritos
+* apps favoritos
+
+Metas:
+
+* meta
+* valor desejado
+* prazo
+* progresso
+
+==================================================
+OBJETIVO FINAL
+==============
+
+A plataforma deve parecer uma startup real bilionária.
+
+O projeto precisa ser:
+
+* extremamente moderno
+* profissional
+* tecnológico
+* intuitivo
+* educativo
+* visualmente impressionante
+* completo
+* funcional
+
+O foco principal é ensinar jovens a investir dinheiro de forma inteligente e segura.
+
+O resultado deve parecer um produto premium de alto nível.
